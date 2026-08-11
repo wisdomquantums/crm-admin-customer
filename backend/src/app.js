@@ -1,11 +1,11 @@
 const express = require("express");
 const cors = require("cors");
-const { errorHandler, notFound } = require("./middleware/errorHandler");
+const { errorHandler, notFound } = require("./shared/middleware/errorHandler");
 
 // Route imports
-const authRoutes = require("./routes/authRoutes");
-const adminRoutes = require("./routes/adminRoutes");
-const customerRoutes = require("./routes/customerRoutes");
+const authRoutes    = require("./shared/routes/authRoutes");
+const adminRoutes   = require("./admin/routes/adminRoutes");
+const customerRoutes = require("./customer/routes/customerRoutes");
 
 const app = express();
 
@@ -38,8 +38,8 @@ app.get("/api/health", (req, res) => {
 });
 
 // ── API Routes ────────────────────────────────────────────────────────────────
-app.use("/api/auth", authRoutes);
-app.use("/api/admin", adminRoutes);
+app.use("/api/auth",     authRoutes);
+app.use("/api/admin",    adminRoutes);
 app.use("/api/customer", customerRoutes);
 
 // ── 404 + Error handlers ──────────────────────────────────────────────────────

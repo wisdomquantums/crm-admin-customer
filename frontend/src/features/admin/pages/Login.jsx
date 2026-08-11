@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { loginRequest } from "../api/authApi";
+import { useAuth } from "../../../shared/context/AuthContext";
+import { loginRequest } from "../../../shared/api/authApi";
 import "./Login.css";
 
 export default function Login() {

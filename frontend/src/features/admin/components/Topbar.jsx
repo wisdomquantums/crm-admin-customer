@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../../shared/context/AuthContext";
 import "./Topbar.css";
 
 const PAGE_TITLES = {

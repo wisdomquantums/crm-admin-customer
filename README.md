@@ -8,21 +8,131 @@ A full-stack CRM system with two separate portals — **Admin** and **Customer**
 
 ```
 Admin-Customer-CRM/
-├── backend/          ← Shared Express API (auth + admin routes + customer routes)
-└── frontend/         ← React + Vite (admin pages + customer pages)
+├── backend/
+│   └── src/
+│       ├── admin/                  ← Admin feature (Admin Developer owns)
+│       │   ├── controllers/
+│       │   │   └── adminController.js
+│       │   └── routes/
+│       │       └── adminRoutes.js
+│       ├── customer/               ← Customer feature (Customer Developer owns)
+│       │   ├── controllers/
+│       │   │   └── customerController.js
+│       │   └── routes/
+│       │       └── customerRoutes.js
+│       ├── controllers/            ← Shared auth controller
+│       │   └── authController.js
+│       ├── shared/                 ← Shared backend code (coordinate before changing)
+│       │   ├── data/
+│       │   │   └── users.js
+│       │   ├── middleware/
+│       │   │   ├── auth.js
+│       │   │   └── errorHandler.js
+│       │   ├── routes/
+│       │   │   └── authRoutes.js
+│       │   └── utils/
+│       │       └── jwt.js
+│       └── app.js
+│
+└── frontend/
+    └── src/
+        ├── features/
+        │   ├── admin/              ← Admin feature (Admin Developer owns)
+        │   │   ├── components/
+        │   │   │   ├── AdminLayout.jsx / .css
+        │   │   │   ├── Sidebar.jsx / .css
+        │   │   │   └── Topbar.jsx / .css
+        │   │   ├── data/
+        │   │   │   ├── dashboardData.js
+        │   │   │   ├── leadsData.js
+        │   │   │   ├── clientsData.js
+        │   │   │   ├── contactsData.js
+        │   │   │   ├── followupsData.js
+        │   │   │   ├── projectsData.js
+        │   │   │   └── tasksData.js
+        │   │   ├── hooks/          ← Admin custom hooks (add here)
+        │   │   └── pages/
+        │   │       ├── Dashboard.jsx / .css
+        │   │       ├── LeadsPage.jsx / Leads.css
+        │   │       ├── ClientsPage.jsx / Clients.css
+        │   │       ├── ContactsPage.jsx / Contacts.css
+        │   │       ├── FollowupsPage.jsx / Followups.css
+        │   │       ├── ProjectsPage.jsx / Projects.css
+        │   │       ├── TasksPage.jsx / Tasks.css
+        │   │       └── Login.jsx / .css
+        │   └── customer/           ← Customer feature (Customer Developer owns)
+        │       ├── components/
+        │       │   ├── CustomerLayout.jsx / .css
+        │       │   ├── CustomerSidebar.jsx / .css
+        │       │   └── CustomerTopbar.jsx / .css
+        │       ├── data/
+        │       │   └── customerData.js
+        │       ├── hooks/          ← Customer custom hooks (add here)
+        │       └── pages/
+        │           └── CustomerDashboard.jsx / .css
+        ├── shared/                 ← Shared frontend code (coordinate before changing)
+        │   ├── api/
+        │   │   └── authApi.js
+        │   ├── components/
+        │   │   └── auth/
+        │   │       └── ProtectedRoute.jsx
+        │   └── context/
+        │       └── AuthContext.jsx
+        ├── App.jsx                 ← Main routing (shared — coordinate)
+        ├── main.jsx
+        └── index.css
 ```
 
 ---
 
 ## Branching Strategy
 
-| Branch             | Owner            | Purpose                                |
-|--------------------|------------------|----------------------------------------|
-| `main`             | Both             | Stable, production-ready code          |
-| `feature/admin`    | Admin Developer  | All admin frontend + backend work      |
-| `feature/customer` | Customer Developer | All customer frontend + backend work |
+| Branch             | Owner              | Purpose                                  |
+|--------------------|--------------------|------------------------------------------|
+| `main`             | Both               | Stable, production-ready code            |
+| `feature/admin`    | Admin Developer    | All admin frontend + backend work        |
+| `feature/customer` | Customer Developer | All customer frontend + backend work     |
 
 > **Rule:** Never push directly to `main`. Always work on your feature branch and raise a PR.
+
+---
+
+## File Ownership
+
+### Admin Developer owns
+**Frontend:**
+- `frontend/src/features/admin/` — everything inside
+
+**Backend:**
+- `backend/src/admin/` — routes + controllers
+
+---
+
+### Customer Developer owns
+**Frontend:**
+- `frontend/src/features/customer/` — everything inside
+
+**Backend:**
+- `backend/src/customer/` — routes + controllers
+
+---
+
+### Shared — coordinate before changing
+| File/Folder                              | Why it's shared                  |
+|------------------------------------------|----------------------------------|
+| `frontend/src/App.jsx`                   | Routing for both portals         |
+| `frontend/src/shared/context/AuthContext.jsx` | Auth state for both portals |
+| `frontend/src/shared/api/authApi.js`     | Login/logout API calls           |
+| `frontend/src/shared/components/auth/ProtectedRoute.jsx` | Route guard |
+| `backend/src/app.js`                     | Route mounting                   |
+| `backend/src/controllers/authController.js` | Login logic               |
+| `backend/src/shared/middleware/auth.js`  | JWT protect + restrictTo         |
+| `backend/src/shared/middleware/errorHandler.js` | Global error handler    |
+| `backend/src/shared/data/users.js`       | In-memory user store             |
+| `backend/src/shared/utils/jwt.js`        | Token sign/verify                |
+| `backend/src/shared/routes/authRoutes.js` | Auth endpoints                  |
+
+> If you need to change a shared file, **communicate with the other developer first** or raise a PR with a clear description.
 
 ---
 
@@ -37,7 +147,7 @@ cd Admin-Customer-CRM
 ### Admin Developer
 ```bash
 git checkout feature/admin
-# do your work...
+# work inside frontend/src/features/admin/ and backend/src/admin/
 git add .
 git commit -m "feat(admin): your message"
 git push origin feature/admin
@@ -46,7 +156,7 @@ git push origin feature/admin
 ### Customer Developer
 ```bash
 git checkout feature/customer
-# do your work...
+# work inside frontend/src/features/customer/ and backend/src/customer/
 git add .
 git commit -m "feat(customer): your message"
 git push origin feature/customer
@@ -61,67 +171,14 @@ git merge origin/main
 
 ---
 
-## File Ownership
-
-### Admin Developer owns:
-**Frontend:**
-- `frontend/src/components/layout/` — AdminLayout, Sidebar, Topbar
-- `frontend/src/pages/Dashboard.jsx` + `Dashboard.css`
-- `frontend/src/pages/LeadsPage.jsx` + `Leads.css`
-- `frontend/src/pages/ClientsPage.jsx` + `Clients.css`
-- `frontend/src/pages/ContactsPage.jsx` + `Contacts.css`
-- `frontend/src/pages/FollowupsPage.jsx` + `Followups.css`
-- `frontend/src/pages/ProjectsPage.jsx` + `Projects.css`
-- `frontend/src/pages/TasksPage.jsx` + `Tasks.css`
-- `frontend/src/data/dashboardData.js`
-- `frontend/src/data/leadsData.js`
-- `frontend/src/data/clientsData.js`
-- `frontend/src/data/contactsData.js`
-- `frontend/src/data/followupsData.js`
-- `frontend/src/data/projectsData.js`
-- `frontend/src/data/tasksData.js`
-
-**Backend:**
-- `backend/src/routes/adminRoutes.js`
-- `backend/src/controllers/adminController.js` *(to be created)*
-
----
-
-### Customer Developer owns:
-**Frontend:**
-- `frontend/src/components/customer/` — CustomerLayout, CustomerSidebar, CustomerTopbar
-- `frontend/src/pages/customer/` — all customer pages
-- `frontend/src/data/customerData.js`
-
-**Backend:**
-- `backend/src/routes/customerRoutes.js`
-- `backend/src/controllers/customerController.js` *(to be created)*
-
----
-
-### Shared (coordinate before changing):
-- `frontend/src/App.jsx` — routing
-- `frontend/src/context/AuthContext.jsx`
-- `frontend/src/components/auth/ProtectedRoute.jsx`
-- `frontend/src/api/authApi.js`
-- `backend/src/app.js`
-- `backend/src/middleware/auth.js`
-- `backend/src/middleware/errorHandler.js`
-- `backend/src/controllers/authController.js`
-- `backend/src/data/users.js`
-- `backend/src/utils/jwt.js`
-
-> If you need to change a shared file, **communicate with the other developer first** or raise a PR with a clear description.
-
----
-
 ## Local Setup
 
 ### Backend
 ```bash
 cd backend
 npm install
-# Create .env from .env.example
+# Copy .env.example to .env and fill in values
+cp .env.example .env
 npm run dev       # starts on http://localhost:5000
 ```
 
@@ -145,12 +202,13 @@ npm run dev       # starts on http://localhost:5173
 
 ## API Overview
 
-| Endpoint                     | Role Required  |
-|------------------------------|----------------|
-| `POST /api/auth/login`       | Public         |
-| `GET  /api/auth/me`          | Any (logged in)|
-| `GET  /api/admin/dashboard`  | super_admin    |
-| `GET  /api/admin/users`      | super_admin    |
-| `GET  /api/customer/dashboard` | customer     |
-| `GET  /api/customer/invoices`  | customer     |
-| `GET  /api/customer/services`  | customer     |
+| Endpoint                       | Role Required  |
+|--------------------------------|----------------|
+| `POST /api/auth/login`         | Public         |
+| `GET  /api/auth/me`            | Any (logged in)|
+| `POST /api/auth/logout`        | Any (logged in)|
+| `GET  /api/admin/dashboard`    | super_admin    |
+| `GET  /api/admin/users`        | super_admin    |
+| `GET  /api/customer/dashboard` | customer       |
+| `GET  /api/customer/invoices`  | customer       |
+| `GET  /api/customer/services`  | customer       |

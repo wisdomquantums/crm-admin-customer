@@ -1,17 +1,17 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider } from "./context/AuthContext";
-import ProtectedRoute from "./components/auth/ProtectedRoute";
-import Login from "./pages/Login";
-import AdminLayout from "./components/layout/AdminLayout";
-import Dashboard from "./pages/Dashboard";
-import LeadsPage from "./pages/LeadsPage";
-import ClientsPage from "./pages/ClientsPage";
-import ContactsPage from "./pages/ContactsPage";
-import FollowupsPage from "./pages/FollowupsPage";
-import ProjectsPage from "./pages/ProjectsPage";
-import TasksPage from "./pages/TasksPage";
-import CustomerLayout from "./components/customer/CustomerLayout";
-import CustomerDashboard from "./pages/customer/CustomerDashboard";
+import { AuthProvider } from "./shared/context/AuthContext";
+import ProtectedRoute from "./shared/components/auth/ProtectedRoute";
+import Login from "./features/admin/pages/Login";
+import AdminLayout from "./features/admin/components/AdminLayout";
+import Dashboard from "./features/admin/pages/Dashboard";
+import LeadsPage from "./features/admin/pages/LeadsPage";
+import ClientsPage from "./features/admin/pages/ClientsPage";
+import ContactsPage from "./features/admin/pages/ContactsPage";
+import FollowupsPage from "./features/admin/pages/FollowupsPage";
+import ProjectsPage from "./features/admin/pages/ProjectsPage";
+import TasksPage from "./features/admin/pages/TasksPage";
+import CustomerLayout from "./features/customer/components/CustomerLayout";
+import CustomerDashboard from "./features/customer/pages/CustomerDashboard";
 
 export default function App() {
   return (

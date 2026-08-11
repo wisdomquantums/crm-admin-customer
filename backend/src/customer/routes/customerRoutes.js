@@ -1,5 +1,5 @@
 const express = require("express");
-const { protect, restrictTo } = require("../middleware/auth");
+const { protect, restrictTo } = require("../../shared/middleware/auth");
 
 const router = express.Router();
 

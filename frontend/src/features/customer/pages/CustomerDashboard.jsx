@@ -7,7 +7,7 @@ import {
   accountManager,
   myServices,
   announcements,
-} from "../../data/customerData";
+} from "../data/customerData";
 import "./CustomerDashboard.css";
 
 // ── Stat icons ────────────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 const bcrypt = require("bcryptjs");
-const { findByEmail, safeUser } = require("../data/users");
-const { signToken } = require("../utils/jwt");
+const { findByEmail, safeUser } = require("../shared/data/users");
+const { signToken } = require("../shared/utils/jwt");
 
 /**
  * POST /api/auth/login
