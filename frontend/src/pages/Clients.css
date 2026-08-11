@@ -1,0 +1,52 @@
+/* ══════════════════════════════════════
+   CLIENTS PAGE — extra styles
+   (shared base comes from Leads.css)
+══════════════════════════════════════ */
+
+/* Client name cell — avatar + name inline */
+.cl-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Company cell — building icon + name */
+.cl-company-cell {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* Industry badge — coloured pill */
+.cl-industry-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Projects count — centered number */
+.cl-projects-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #374151;
+  text-align: center;
+}
+
+/* 4-column stats override (clients has 4, leads has 5) */
+@media (max-width: 900px) {
+  .leads-page .lp-stats[style] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .leads-page .lp-stats[style] {
+    grid-template-columns: 1fr !important;
+  }
+}

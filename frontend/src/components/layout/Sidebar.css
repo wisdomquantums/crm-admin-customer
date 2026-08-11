@@ -1,0 +1,263 @@
+/* ══════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════ */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  height: 100%;
+  background: #111827;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.25s ease, min-width 0.25s ease;
+  scrollbar-width: thin;
+  scrollbar-color: #374151 transparent;
+  flex-shrink: 0;
+}
+
+.sidebar--collapsed {
+  width: 60px;
+  min-width: 60px;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+
+/* Brand */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 14px 14px;
+  border-bottom: 1px solid #1f2937;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.brand-wq {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #f9fafb;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.brand-red { color: #e53e3e; }
+
+.brand-pvt {
+  font-size: 0.65rem;
+  color: #9ca3af;
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* Dashboard link */
+.nav-dashboard-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 10px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-dashboard-link.active,
+.nav-dashboard-link:hover {
+  background: #e53e3e;
+  color: #fff;
+}
+
+.nav-dashboard-link.active .nav-icon,
+.nav-dashboard-link:hover .nav-icon {
+  color: #fff;
+}
+
+/* Nav */
+.sidebar-nav {
+  flex: 1;
+  padding: 6px 0 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.sidebar-nav::-webkit-scrollbar { display: none; }
+
+.nav-group {
+  padding: 6px 0 2px;
+}
+
+.nav-group-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  text-transform: uppercase;
+  padding: 6px 16px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin: 1px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #9ca3af;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.nav-item--active {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.nav-item--active .nav-icon {
+  color: #e53e3e;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-badge {
+  background: #e53e3e;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Bottom */
+.sidebar-bottom {
+  padding: 8px 0 12px;
+  border-top: 1px solid #1f2937;
+  flex-shrink: 0;
+}
+
+/* Explore card */
+.explore-card {
+  margin: 10px;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.explore-icon {
+  width: 34px;
+  height: 34px;
+  background: #e53e3e;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.explore-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f9fafb;
+  line-height: 1.3;
+}
+
+.explore-sub {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.explore-btn {
+  margin-top: 6px;
+  background: #e53e3e;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  align-self: flex-start;
+}
+
+.explore-btn:hover { opacity: 0.88; }
+
+/* Collapse button */
+.collapse-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 10px 0;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  color: #9ca3af;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: calc(100% - 20px);
+  transition: background 0.15s, color 0.15s;
+}
+
+.collapse-btn:hover {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.sidebar--collapsed .collapse-btn {
+  justify-content: center;
+  padding: 8px;
+}
